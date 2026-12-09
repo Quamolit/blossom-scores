@@ -8,7 +8,7 @@
 
 ## 运行
 
-需要 Node.js 24、Calcit CLI 0.61.0、`caps`；runtime 同步为0.61.0，Quamolit 固定正式源码模块 `0.0.25`，Yarn 使用 node-modules linker。
+需要 Node.js 24、Calcit CLI 0.61.0、`caps`；runtime 同步为0.61.0，Quamolit 固定与 Calcit 0.61.0 配对的正式源码模块 `0.0.27`，Yarn 使用 node-modules linker。
 
 ```bash
 corepack enable
