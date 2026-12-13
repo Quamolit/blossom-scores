@@ -1,9 +1,8 @@
 import { test, expect } from "@playwright/test";
 import * as app from "../target/js/app/app.main.mjs";
-import { to_js_data, init_tags } from "../target/js/app/calcit.core.mjs";
+import { to_js_data } from "../target/js/app/calcit.core.mjs";
 
 const data = to_js_data;
-const tags = init_tags(["active"]);
 
 test("确定 seed、60秒规则、连续缩放/退出和公共命中", () => {
   const initial = app.initial(17);
@@ -19,7 +18,7 @@ test("确定 seed、60秒规则、连续缩放/退出和公共命中", () => {
   expect(app.remaining(game, 59.99)).toBe(1);
   expect(app.playing_$q_(game, 60)).toBe(false);
   expect(data(app.select(game, 60, 0))).toEqual(data(game));
-  expect(app.alpha_at(game.get(tags.active), 0.125)).toBe(0.5);
+  expect(app.alpha_at(game.active, 0.125)).toBe(0.5);
   const selected = app.select(game, 0.125, 0);
   expect(data(selected).score).toBe(data(game).active.scores[0]);
   expect(data(selected).active.position).toEqual({ x: 0, y: 80 });
@@ -121,9 +120,9 @@ test("非二进制精确时间的进入/退出终点不会越出Scene透明度�
   for (const start of [0.3, 0.7, 1.1, 12.3, 59.9]) {
     const game = app.restart(app.initial(17), start);
     const end = start + 0.25;
-    expect(app.alpha_at(game.get(tags.active), end)).toBeCloseTo(1, 14);
+    expect(app.alpha_at(game.active, end)).toBeCloseTo(1, 14);
     for (const time of [end - 1e-12, end, end + 1e-12]) {
-      const amount = app.alpha_at(game.get(tags.active), time);
+      const amount = app.alpha_at(game.active, time);
       expect(amount).toBeGreaterThanOrEqual(0);
       expect(amount).toBeLessThanOrEqual(1);
       expect(() =>
